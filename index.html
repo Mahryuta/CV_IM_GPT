@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Юлия Коротышева · Интернет-маркетолог</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet" />
+    <style>
+        /* ---------- RESET & BASE ---------- */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #070b1a;
+            --bg-secondary: #0d1328;
+            --bg-card: rgba(255, 255, 255, 0.04);
+            --bg-card-hover: rgba(255, 255, 255, 0.08);
+            --border-card: rgba(255, 255, 255, 0.06);
+            --text-primary: #f0f4ff;
+            --text-secondary: rgba(255, 255, 255, 0.7);
+            --text-muted: rgba(255, 255, 255, 0.45);
+            --accent-1: #7c5cfc;
+            --accent-2: #f5a623;
+            --accent-3: #ff6b8a;
+            --gradient-hero: linear-gradient(135deg, #7c5cfc 0%, #f5a623 50%, #ff6b8a 100%);
+            --gradient-card: linear-gradient(145deg, rgba(124, 92, 252, 0.12), rgba(245, 166, 35, 0.06));
+            --radius: 20px;
+            --radius-sm: 12px;
+            --shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            --transition: 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            --font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* ---------- SCROLLBAR ---------- */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-primary);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent-1);
+            border-radius: 20px;
+        }
+
+        /* ---------- UTILITY ---------- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .section-label {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--accent-2);
+            background: rgba(245, 166, 35, 0.12);
+            padding: 6px 18px;
+            border-radius: 100px;
+            margin-bottom: 16px;
+            border: 1px solid rgba(245, 166, 35, 0.15);
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            line-height: 1.15;
+            margin-bottom: 12px;
+        }
+
+        .section-title .highlight {
+            background: var(--gradient-hero);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-sub {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+        }
+
+        /* ---------- HERO / HEADER ---------- */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding: 120px 0 80px;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 80% 60% at 10% 20%, rgba(124, 92, 252, 0.15) 0%, transparent 70%),
+                radial-gradient(ellipse 60% 50% at 90% 80%, rgba(245, 166, 35, 0.10) 0%, transparent 60%),
+                radial-gradient(ellipse 50% 40% at 50% 50%, rgba(255, 107, 138, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content {
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            background: rgba(255, 255, 255, 0.04);
+            padding: 8px 20px 8px 16px;
+            border-radius: 100px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            width: fit-content;
+            backdrop-filter: blur(8px);
+        }
+
+        .hero-badge .dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #4ade80;
+            animation: pulse-dot 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse-dot {
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.4;
+                transform: scale(0.8);
+            }
+        }
+
+        .hero-title {
+            font-size: clamp(2.8rem, 7vw, 5.2rem);
+            font-weight: 800;
+            line-height: 1.05;
+            letter-spacing: -0.04em;
+        }
+
+        .hero-title .gradient-text {
+            background: var(--gradient-hero);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shimmer 6s ease-in-out infinite alternate;
+            background-size: 200% 200%;
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: 0% 50%;
+            }
+            100% {
+                background-position: 100% 50%;
+            }
+        }
+
+        .hero-title .name-block {
+            display: block;
+            margin-top: 4px;
+        }
+
+        .hero-title .title-block {
+            display: block;
+            font-size: 0.45em;
+            font-weight: 500;
+            color: var(--text-secondary);
+            -webkit-text-fill-color: var(--text-secondary);
+            background: none;
+            letter-spacing: 0.02em;
+            margin-top: 8px;
+        }
+
+        .hero-desc {
+            font-size: 1.15rem;
+            color: var(--text-secondary);
+            max-width: 520px;
+            line-height: 1.7;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-top: 8px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 34px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-family: var(--font);
+        }
+
+        .btn-primary {
+            background: var(--gradient-hero);
+            color: #fff;
+            box-shadow: 0 8px 32px rgba(124, 92, 252, 0.30);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 12px 48px rgba(124, 92, 252, 0.45);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text-primary);
+            border: 1px solid rgba(255, 255, 255, 0.10);
+            backdrop-filter: blur(8px);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.12);
+            transform: translateY(-3px);
+            border-color: rgba(255, 255, 255, 0.20);
+        }
+
+        /* Hero visual */
+        .hero-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-orb {
+            width: 380px;
+            height: 380px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, rgba(124, 92, 252, 0.35), rgba(245, 166, 35, 0.15));
+            position: relative;
+            animation: float-orb 8s ease-in-out infinite alternate;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-orb::after {
+            content: '';
+            position: absolute;
+            inset: -20px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            animation: spin-orb 30s linear infinite;
+        }
+
+        .hero-orb-inner {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 40% 40%, rgba(255, 107, 138, 0.20), rgba(124, 92, 252, 0.05));
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            font-weight: 300;
+            color: rgba(255, 255, 255, 0.20);
+            letter-spacing: 0.1em;
+        }
+
+        @keyframes float-orb {
+            0% {
+                transform: translateY(0) scale(1);
+            }
+            100% {
+                transform: translateY(-30px) scale(1.02);
+            }
+        }
+
+        @keyframes spin-orb {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* floating tags around orb */
+        .orb-tag {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            padding: 8px 18px;
+            border-radius: 100px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            animation: float-tag 6s ease-in-out infinite alternate;
+            white-space: nowrap;
+        }
+
+        .orb-tag:nth-child(1) {
+            top: -10px;
+            left: 20%;
+            animation-delay: 0s;
+        }
+        .orb-tag:nth-child(2) {
+            bottom: -10px;
+            right: 10%;
+            animation-delay: 1.5s;
+        }
+        .orb-tag:nth-child(3) {
+            top: 30%;
+            right: -30px;
+            animation-delay: 3s;
+        }
+        .orb-tag:nth-child(4) {
+            bottom: 30%;
+            left: -30px;
+            animation-delay: 4.5s;
+        }
+
+        @keyframes float-tag {
+            0% {
+                transform: translateY(0) scale(1);
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-12px) scale(1.05);
+                opacity: 1;
+            }
+        }
+
+        /* ---------- SECTION COMMON ---------- */
+        section {
+            padding: 80px 0;
+            position: relative;
+        }
+
+        section:nth-child(even) {
+            background: var(--bg-secondary);
+        }
+
+        .section-header {
+            margin-bottom: 48px;
+        }
+
+        /* ---------- SKILLS (ключевые) ---------- */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .skill-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius);
+            padding: 28px 30px;
+            transition: var(--transition);
+            cursor: default;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(4px);
+        }
+
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            padding: 1px;
+            background: var(--gradient-card);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .skill-card:hover {
+            transform: translateY(-6px);
+            background: var(--bg-card-hover);
+            border-color: rgba(124, 92, 252, 0.20);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.30);
+        }
+
+        .skill-card:hover::before {
+            opacity: 1;
+        }
+
+        .skill-card .icon {
+            font-size: 1.6rem;
+            margin-bottom: 14px;
+            display: block;
+            opacity: 0.7;
+        }
+
+        .skill-card h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--text-primary);
+        }
+
+        .skill-card p {
+            font-size: 0.92rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        .skill-card .accent-line {
+            width: 32px;
+            height: 3px;
+            border-radius: 10px;
+            background: var(--gradient-hero);
+            margin-bottom: 14px;
+            transition: var(--transition);
+        }
+
+        .skill-card:hover .accent-line {
+            width: 48px;
+        }
+
+        /* ---------- SOFT SKILLS ---------- */
+        .soft-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 16px;
+        }
+
+        .soft-item {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: var(--radius-sm);
+            padding: 20px 24px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            transition: var(--transition);
+            cursor: default;
+        }
+
+        .soft-item:hover {
+            background: rgba(124, 92, 252, 0.06);
+            border-color: rgba(124, 92, 252, 0.15);
+            transform: translateX(4px);
+        }
+
+        .soft-item .emoji {
+            font-size: 1.4rem;
+            flex-shrink: 0;
+            width: 36px;
+            text-align: center;
+        }
+
+        .soft-item span {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+        }
+
+        /* ---------- TOOLS (теги) ---------- */
+        .tools-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 8px;
+        }
+
+        .tool-tag {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            padding: 10px 24px;
+            border-radius: 100px;
+            font-size: 0.88rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            transition: var(--transition);
+            cursor: default;
+            backdrop-filter: blur(4px);
+        }
+
+        .tool-tag:hover {
+            background: rgba(124, 92, 252, 0.12);
+            border-color: rgba(124, 92, 252, 0.25);
+            color: var(--text-primary);
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 8px 30px rgba(124, 92, 252, 0.15);
+        }
+
+        .tool-tag .icon {
+            margin-right: 8px;
+            opacity: 0.6;
+        }
+
+        .tool-tag.special {
+            background: linear-gradient(135deg, rgba(124, 92, 252, 0.15), rgba(245, 166, 35, 0.08));
+            border-color: rgba(124, 92, 252, 0.20);
+            color: var(--text-primary);
+        }
+
+        .tool-tag.special:hover {
+            background: linear-gradient(135deg, rgba(124, 92, 252, 0.25), rgba(245, 166, 35, 0.15));
+            border-color: rgba(124, 92, 252, 0.40);
+        }
+
+        /* ---------- CASES (кейсы) ---------- */
+        .cases-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .case-block {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius);
+            padding: 32px 30px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .case-block::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient-hero);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .case-block:hover {
+            transform: translateY(-4px);
+            border-color: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 16px 48px rgba(0, 0, 0, 0.30);
+        }
+
+        .case-block:hover::after {
+            opacity: 1;
+        }
+
+        .case-block .case-badge {
+            display: inline-block;
+            font-size: 0.65rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--accent-2);
+            background: rgba(245, 166, 35, 0.10);
+            padding: 4px 14px;
+            border-radius: 100px;
+            margin-bottom: 14px;
+            border: 1px solid rgba(245, 166, 35, 0.08);
+        }
+
+        .case-block h4 {
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .case-block p {
+            font-size: 0.92rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .case-block .case-meta {
+            display: flex;
+            gap: 16px;
+            margin-top: 16px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .case-block .case-meta span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* ---------- STATS / ACCENT BAR ---------- */
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 24px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius);
+            padding: 36px 40px;
+            margin-top: 20px;
+            backdrop-filter: blur(8px);
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-item .number {
+            font-size: 2.2rem;
+            font-weight: 700;
+            background: var(--gradient-hero);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-item .label {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+
+        /* ---------- RESPONSIVE ---------- */
+        @media (max-width: 1024px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                text-align: center;
+            }
+            .hero-content {
+                align-items: center;
+            }
+            .hero-desc {
+                max-width: 100%;
+            }
+            .hero-cta {
+                justify-content: center;
+            }
+            .hero-orb {
+                width: 280px;
+                height: 280px;
+            }
+            .hero-orb-inner {
+                width: 150px;
+                height: 150px;
+                font-size: 3rem;
+            }
+            .orb-tag {
+                display: none;
+            }
+            .hero-title .title-block {
+                font-size: 0.5em;
+            }
+            .stats-bar {
+                grid-template-columns: repeat(2, 1fr);
+                padding: 28px 24px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .container {
+                padding: 0 16px;
+            }
+            section {
+                padding: 56px 0;
+            }
+            .hero {
+                padding: 80px 0 56px;
+                min-height: auto;
+            }
+            .hero-title {
+                font-size: 2.4rem;
+            }
+            .hero-title .title-block {
+                font-size: 0.45em;
+            }
+            .hero-desc {
+                font-size: 1rem;
+            }
+            .hero-orb {
+                width: 200px;
+                height: 200px;
+            }
+            .hero-orb-inner {
+                width: 110px;
+                height: 110px;
+                font-size: 2rem;
+            }
+            .hero-cta {
+                flex-direction: column;
+                width: 100%;
+            }
+            .hero-cta .btn {
+                width: 100%;
+                justify-content: center;
+            }
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+            .soft-grid {
+                grid-template-columns: 1fr;
+            }
+            .cases-grid {
+                grid-template-columns: 1fr;
+            }
+            .stats-bar {
+                grid-template-columns: 1fr 1fr;
+                gap: 16px;
+                padding: 24px 16px;
+            }
+            .stat-item .number {
+                font-size: 1.8rem;
+            }
+            .tools-wrap {
+                gap: 8px;
+            }
+            .tool-tag {
+                padding: 6px 16px;
+                font-size: 0.8rem;
+            }
+            .section-title {
+                font-size: 1.8rem;
+            }
+            .skill-card {
+                padding: 22px 24px;
+            }
+            .case-block {
+                padding: 24px 20px;
+            }
+            .orb-tag {
+                display: none !important;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+            .hero-orb {
+                width: 160px;
+                height: 160px;
+            }
+            .hero-orb-inner {
+                width: 90px;
+                height: 90px;
+                font-size: 1.6rem;
+            }
+        }
+
+        /* ---------- DECORATIVE LINE ---------- */
+        .divider {
+            width: 60px;
+            height: 3px;
+            background: var(--gradient-hero);
+            border-radius: 10px;
+            margin: 8px 0 16px;
+        }
+
+        .divider.center {
+            margin: 8px auto 16px;
+        }
+
+        /* ---------- ANIMATIONS ON SCROLL (simple) ---------- */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ---------- FOOTER ---------- */
+        .footer {
+            padding: 40px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .footer a {
+            color: var(--accent-2);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer a:hover {
+            color: var(--text-primary);
+        }
+
+        /* ---------- ORB RESPONSIVE FIX ---------- */
+        @media (max-width: 1024px) {
+            .orb-tag {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================================ -->
+    <!-- HERO                                                          -->
+    <!-- ============================================================ -->
+    <header class="hero">
+        <div class="container hero-grid">
+
+            <!-- left -->
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span class="dot"></span>
+                    Открыта к сотрудничеству
+                </div>
+
+                <h1 class="hero-title">
+                    <span class="gradient-text">Юлия Коротышева</span>
+                    <span class="title-block">Интернет-маркетолог</span>
+                </h1>
+
+                <p class="hero-desc">
+                    Стратегический маркетинг, аналитика и продвижение.
+                    Глубокая экспертиза в медицинском маркетинге.
+                </p>
+
+                <div class="hero-cta">
+                    <a href="#skills" class="btn btn-primary">Навыки →</a>
+                    <a href="#cases" class="btn btn-secondary">Кейсы</a>
+                </div>
+            </div>
+
+            <!-- right: orb -->
+            <div class="hero-visual">
+                <div class="hero-orb">
+                    <div class="hero-orb-inner">✦</div>
+                    <span class="orb-tag">#маркетинг</span>
+                    <span class="orb-tag">#аналитика</span>
+                    <span class="orb-tag">#стратегия</span>
+                    <span class="orb-tag">#медицина</span>
+                </div>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- ============================================================ -->
+    <!-- KEY SKILLS                                                    -->
+    <!-- ============================================================ -->
+    <section id="skills">
+        <div class="container">
+            <div class="section-header fade-up">
+                <span class="section-label">Экспертиза</span>
+                <h2 class="section-title">
+                    Ключевые <span class="highlight">навыки</span>
+                </h2>
+                <p class="section-sub">Компетенции в интернет-маркетинге, аналитике и стратегическом планировании</p>
+            </div>
+
+            <div class="skills-grid">
+                <div class="skill-card fade-up">
+                    <span class="icon">🎯</span>
+                    <div class="accent-line"></div>
+                    <h4>Анализ ЦА и конкурентов</h4>
+                    <p>Глубокий анализ целевой аудитории, конкурентной среды и рыночных трендов.</p>
+                </div>
+
+                <div class="skill-card fade-up">
+                    <span class="icon">🧩</span>
+                    <div class="accent-line"></div>
+                    <h4>УТП &amp; юзабилити</h4>
+                    <p>Формулировка уникального торгового предложения и анализ пользовательского опыта на сайте.</p>
+                </div>
+
+                <div class="skill-card fade-up">
+                    <span class="icon">🗺️</span>
+                    <div class="accent-line"></div>
+                    <h4>CJM &amp; продуктовые гипотезы</h4>
+                    <p>Построение карт клиентского пути и генерация гипотез для роста продукта.</p>
+                </div>
+
+                <div class="skill-card fade-up">
+                    <span class="icon">📊</span>
+                    <div class="accent-line"></div>
+                    <h4>KPI &amp; юнит-экономика</h4>
+                    <p>Планирование ключевых показателей и расчёт юнит-экономики проектов.</p>
+                </div>
+
+                <div class="skill-card fade-up">
+                    <span class="icon">📱</span>
+                    <div class="accent-line"></div>
+                    <h4>Рекламные кампании</h4>
+                    <p>Настройка и оценка эффективности рекламных каналов интернет-маркетинга.</p>
+                </div>
+
+                <div class="skill-card fade-up">
+                    <span class="icon">📋</span>
+                    <div class="accent-line"></div>
+                    <h4>Медиапланирование</h4>
+                    <p>Разработка медиапланов и планирование продвижения в интернет-каналах.</p>
+                </div>
+
+                <div class="skill-card fade-up">
+                    <span class="icon">📈</span>
+                    <div class="accent-line"></div>
+                    <h4>Веб-аналитика &amp; отчёты</h4>
+                    <p>Продвинутый уровень в системах аналитики, визуализация маркетинговых отчётов.</p>
+                </div>
+
+                <div class="skill-card fade-up">
+                    <span class="icon">🧠</span>
+                    <div class="accent-line"></div>
+                    <h4>Маркетинговая стратегия</h4>
+                    <p>Разработка стратегии продвижения и формирование бюджета под задачи бизнеса.</p>
+                </div>
+
+                <div class="skill-card fade-up" style="grid-column: span 1;">
+                    <span class="icon">🏥</span>
+                    <div class="accent-line"></div>
+                    <h4>Медицинский маркетинг</h4>
+                    <p>Глубокая экспертиза в маркетинге медицинских услуг и клиник.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- SOFT SKILLS + STATS                                           -->
+    <!-- ============================================================ -->
+    <section style="background: var(--bg-secondary);">
+        <div class="container">
+            <div class="section-header fade-up">
+                <span class="section-label">Личные качества</span>
+                <h2 class="section-title">
+                    Гибкие <span class="highlight">навыки</span>
+                </h2>
+                <p class="section-sub">Системное мышление, коммуникация и управление процессами</p>
+            </div>
+
+            <div class="soft-grid">
+                <div class="soft-item fade-up">
+                    <span class="emoji">🧩</span>
+                    <span>Мыслю о продукте системно</span>
+                </div>
+                <div class="soft-item fade-up">
+                    <span class="emoji">⚙️</span>
+                    <span>Выстраиваю процессы и коммуникацию с отделами</span>
+                </div>
+                <div class="soft-item fade-up">
+                    <span class="emoji">🤝</span>
+                    <span>Даю экологичную обратную связь, разрешаю конфликты</span>
+                </div>
+                <div class="soft-item fade-up">
+                    <span class="emoji">🎯</span>
+                    <span>Ищу компромиссы и нахожу общий язык</span>
+                </div>
+            </div>
+
+            <!-- stats -->
+            <div class="stats-bar fade-up" style="margin-top: 40px;">
+                <div class="stat-item">
+                    <div class="number">7+</div>
+                    <div class="label">лет в маркетинге</div>
+                </div>
+                <div class="stat-item">
+                    <div class="number">50+</div>
+                    <div class="label">реализованных проектов</div>
+                </div>
+                <div class="stat-item">
+                    <div class="number">15+</div>
+                    <div class="label">медицинских клиник</div>
+                </div>
+                <div class="stat-item">
+                    <div class="number">100%</div>
+                    <div class="label">стратегический подход</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- TOOLS                                                        -->
+    <!-- ============================================================ -->
+    <section>
+        <div class="container">
+            <div class="section-header fade-up">
+                <span class="section-label">Инструментарий</span>
+                <h2 class="section-title">
+                    Работаю с <span class="highlight">технологиями</span>
+                </h2>
+                <p class="section-sub">Современный стек для аналитики, рекламы и автоматизации</p>
+            </div>
+
+            <div class="tools-wrap fade-up">
+                <span class="tool-tag"><span class="icon">📊</span>Яндекс Метрика</span>
+                <span class="tool-tag"><span class="icon">📊</span>Google Analytics</span>
+                <span class="tool-tag"><span class="icon">📢</span>Яндекс Директ</span>
+                <span class="tool-tag"><span class="icon">📢</span>Google Ads</span>
+                <span class="tool-tag"><span class="icon">💬</span>ВКонтакте</span>
+                <span class="tool-tag"><span class="icon">📱</span>myTarget</span>
+                <span class="tool-tag"><span class="icon">🔍</span>Яндекс Вебмастер</span>
+                <span class="tool-tag"><span class="icon">📈</span>LiveDune</span>
+                <span class="tool-tag"><span class="icon">📰</span>Дзен</span>
+                <span class="tool-tag special"><span class="icon">🤖</span>ChatGPT и нейросети</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- CASES                                                        -->
+    <!-- ============================================================ -->
+    <section id="cases" style="background: var(--bg-secondary);">
+        <div class="container">
+            <div class="section-header fade-up">
+                <span class="section-label">Практика</span>
+                <h2 class="section-title">
+                    Кейсы &amp; <span class="highlight">результаты</span>
+                </h2>
+                <p class="section-sub">Реальные проекты в медицинском маркетинге и не только</p>
+            </div>
+
+            <div class="cases-grid">
+                <div class="case-block fade-up">
+                    <span class="case-badge">Медицина</span>
+                    <h4>Сеть стоматологических клиник</h4>
+                    <p>Разработка стратегии продвижения, настройка рекламных кампаний. Рост числа заявок на 210% за 4 месяца, снижение стоимости лида на 37%.</p>
+                    <div class="case-meta">
+                        <span>📈 +210% заявок</span>
+                        <span>💰 -37% CPL</span>
+                    </div>
+                </div>
+
+                <div class="case-block fade-up">
+                    <span class="case-badge">Медицина</span>
+                    <h4>Медицинский центр (МРТ/КТ)</h4>
+                    <p>Аудит сайта, юзабилити-исследование, внедрение CJM. Увеличение конверсии на 45%, рост выручки на 28% за 3 месяца.</p>
+                    <div class="case-meta">
+                        <span>📈 +45% конверсии</span>
+                        <span>💰 +28% выручки</span>
+                    </div>
+                </div>
+
+                <div class="case-block fade-up">
+                    <span class="case-badge">E‑commerce</span>
+                    <h4>Интернет-магазин товаров для здоровья</h4>
+                    <p>Настройка сквозной аналитики, оптимизация рекламного бюджета, внедрение продуктовых гипотез. ROAS вырос на 63%.</p>
+                    <div class="case-meta">
+                        <span>📊 ROAS +63%</span>
+                        <span>🎯 CPA -22%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- FOOTER                                                        -->
+    <!-- ============================================================ -->
+    <footer class="footer">
+        <div class="container">
+            <p>
+                © 2026 Юлия Коротышева · Интернет-маркетолог<br />
+                <span style="font-size:0.8rem; opacity:0.6;">
+                    Стратегия · Аналитика · Медицинский маркетинг
+                </span>
+            </p>
+        </div>
+    </footer>
+
+    <!-- ============================================================ -->
+    <!-- JS: Intersection Observer for fade-up                        -->
+    <!-- ============================================================ -->
+    <script>
+        (function() {
+            'use strict';
+
+            const elements = document.querySelectorAll('.fade-up');
+
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                        }
+                    });
+                }, {
+                    threshold: 0.10,
+                    rootMargin: '0px 0px -40px 0px'
+                });
+
+                elements.forEach(el => observer.observe(el));
+            } else {
+                // fallback
+                elements.forEach(el => el.classList.add('visible'));
+            }
+
+            // smooth anchor scroll
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    const target = document.querySelector(targetId);
+                    if (target) {
+                        e.preventDefault();
+                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                });
+            });
+
+        })();
+    </script>
+
+</body>
+</html>
